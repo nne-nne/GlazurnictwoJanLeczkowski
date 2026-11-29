@@ -80,6 +80,12 @@ function renderGallery() {
             const cover = a.photos.includes(COVERS[a.id]) ? COVERS[a.id] : a.photos[0];
             const tile = galleryTile("a", photoUrl(a.id, cover, "thumb"), `Realizacja ${index + 1}`);
             tile.href = `#album-${a.id}`;
+            // The stacked "album" effect sits outside the tile, so the photo gets its own clipping frame
+            tile.classList.add("album");
+            const frame = document.createElement("span");
+            frame.className = "album-cover";
+            frame.appendChild(tile.firstChild);
+            tile.appendChild(frame);
             galleryGrid.appendChild(tile);
         });
         return;
