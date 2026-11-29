@@ -776,3 +776,39 @@ header {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 20px;
 }
+
+/* --- ALBUMS --- */
+/* auto-fill keeps tiles the same size in albums with only one or two photos */
+.gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
+}
+
+/* Tiles are links (albums) or buttons (photos) */
+.gallery-item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.gallery-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 25px;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.gallery-back[hidden],
+.prev-lightbox[hidden],
+.next-lightbox[hidden] {
+    display: none;
+}
+
+.gallery-back:hover {
+    background-color: rgba(247, 159, 82, 0.1);
+}
