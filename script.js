@@ -45,6 +45,7 @@ function resetSlideShow() {
 // The grid shows one cover per album; "#album-<id>" in the address shows that whole album.
 const galleryGrid = document.getElementById("galleryGrid");
 const galleryBack = document.getElementById("galleryBack");
+const galleryBackBottom = document.getElementById("galleryBackBottom");
 const modal = document.getElementById("lightboxModal");
 const modalImg = document.getElementById("modalImage");
 const closeBtn = document.getElementsByClassName("close")[0];
@@ -72,6 +73,7 @@ function renderGallery() {
     const album = ALBUMS.find(a => location.hash === `#album-${a.id}`);
     modal.style.display = "none";
     galleryBack.hidden = !album;
+    galleryBackBottom.hidden = !album;
     galleryGrid.replaceChildren();
 
     if (!album) {
