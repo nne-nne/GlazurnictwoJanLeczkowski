@@ -17,7 +17,7 @@ body {
 a {
     text-decoration: none;
     color: inherit;
-    transition: color 0.3s ease;
+    transition: color 0.15s ease;
 }
 
 img {
@@ -83,7 +83,7 @@ header {
     font-weight: 600;
     text-transform: uppercase;
     font-size: 0.9rem;
-    transition: all 0.3s ease;
+    transition: all 0.15s ease;
     box-shadow: 0 2px 5px rgba(247, 159, 82, 0.3);
 }
 
@@ -164,7 +164,7 @@ header {
     color: white;
     font-weight: bold;
     font-size: 24px;
-    transition: 0.3s ease;
+    transition: 0.15s ease;
     user-select: none;
     background-color: rgba(0, 0, 0, 0.2);
     /* More transparent initially */
@@ -214,7 +214,7 @@ header {
     padding: 30px 20px;
     border-radius: 0px;
     box-shadow: var(--shadow-subtle);
-    transition: all 0.3s ease;
+    transition: all 0.15s ease;
     border: 1px solid rgba(0, 0, 0, 0.03);
     border-top: 3px solid var(--accent);
     height: 100%;
@@ -255,7 +255,7 @@ header {
     overflow: hidden;
     cursor: pointer;
     box-shadow: var(--shadow-subtle);
-    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+    transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.15s ease;
     z-index: 1;
 }
 
@@ -272,7 +272,7 @@ header {
 .gallery-item img {
     border-radius: 0;
     /* Slower, smoother transition for the image scaling */
-    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease;
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.25s ease;
     height: 350px;
     object-fit: cover;
     /* Default state: Slightly zoomed IN, slightly dimmed */
@@ -363,7 +363,7 @@ footer {
     padding: 10px 20px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 4px;
-    transition: all 0.3s ease;
+    transition: all 0.15s ease;
     text-decoration: none;
 }
 
@@ -595,7 +595,7 @@ footer {
     justify-content: center;
     padding: 0;
     margin-top: -25px;
-    transition: all 0.3s ease;
+    transition: all 0.15s ease;
     backdrop-filter: blur(5px);
 }
 
@@ -685,7 +685,7 @@ header {
     color: #f1f1f1;
     font-size: 40px;
     font-weight: bold;
-    transition: 0.3s;
+    transition: 0.15s;
     z-index: 1001;
     cursor: pointer;
 }
@@ -716,7 +716,7 @@ header {
     color: white;
     font-weight: bold;
     font-size: 20px;
-    transition: 0.6s ease;
+    transition: 0.3s ease;
     border-radius: 0 3px 3px 0;
     user-select: none;
     -webkit-user-select: none;
@@ -858,7 +858,7 @@ header {
     z-index: -1;
     opacity: 0;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
 }
 
 .album::before {
@@ -880,5 +880,5 @@ header {
 .album:focus-visible::after {
     opacity: 1;
     transform: translate(18px, -18px) rotate(3deg);
-    transition-delay: 0.06s;
+    transition-delay: 0.03s;
 }
