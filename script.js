@@ -41,38 +41,95 @@ function resetSlideShow() {
     startSlideShow(); // Start a new timer
 }
 
-// --- LIGHTBOX LOGIC ---
+// --- GALLERY ---
+// The grid shows one cover per album; "#album-<id>" in the address shows that whole album.
+const galleryGrid = document.getElementById("galleryGrid");
+const galleryBack = document.getElementById("galleryBack");
+const galleryBackBottom = document.getElementById("galleryBackBottom");
 const modal = document.getElementById("lightboxModal");
 const modalImg = document.getElementById("modalImage");
 const closeBtn = document.getElementsByClassName("close")[0];
+const lightboxArrows = document.querySelectorAll(".prev-lightbox, .next-lightbox");
 
-// Get all gallery images
-const galleryImages = document.querySelectorAll(".gallery-item img");
 let currentLightboxIndex = 0;
-const imageUrls = [];
+let imageUrls = []; // large versions of the photos in the open album
 
-// Populate image URLs array and add click listeners
-// Populate image URLs array and add click listeners
-galleryImages.forEach((img, index) => {
-    // Use data-full-src if available, otherwise fallback to src
-    const fullSrc = img.getAttribute('data-full-src') || img.src;
-    imageUrls.push(fullSrc);
+function photoUrl(albumId, name, size) {
+    return `images/albums/${albumId}/${name}_${size}.jpg`;
+}
 
-    img.addEventListener("click", function () {
-        modal.style.display = "block";
-        modalImg.src = fullSrc;
-        currentLightboxIndex = index;
+function galleryTile(tag, src, alt) {
+    const tile = document.createElement(tag);
+    tile.className = "gallery-item";
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt;
+    img.loading = "lazy";
+    tile.appendChild(img);
+    return tile;
+}
+
+function renderGallery() {
+    const album = ALBUMS.find(a => location.hash === `#album-${a.id}`);
+    modal.style.display = "none";
+    galleryBack.hidden = !album;
+    galleryBackBottom.hidden = !album;
+    galleryGrid.replaceChildren();
+
+    if (!album) {
+        imageUrls = [];
+        ALBUMS.forEach((a, index) => {
+            const cover = a.photos.includes(COVERS[a.id]) ? COVERS[a.id] : a.photos[0];
+            const tile = galleryTile("a", photoUrl(a.id, cover, "thumb"), `Realizacja ${index + 1}`);
+            tile.href = `#album-${a.id}`;
+            // The stacked "album" effect sits outside the tile, so the photo gets its own clipping frame
+            tile.classList.add("album");
+            const frame = document.createElement("span");
+            frame.className = "album-cover";
+            frame.appendChild(tile.firstChild);
+            tile.appendChild(frame);
+            galleryGrid.appendChild(tile);
+        });
+        return;
+    }
+
+    imageUrls = album.photos.map(name => photoUrl(album.id, name, "large"));
+    album.photos.forEach((name, index) => {
+        const tile = galleryTile("button", photoUrl(album.id, name, "thumb"), `Zdjęcie ${index + 1}`);
+        tile.type = "button";
+        tile.addEventListener("click", () => openLightbox(index));
+        galleryGrid.appendChild(tile);
     });
+}
+
+// Bring the top of the gallery just below the sticky header
+function scrollToGallery() {
+    const headerHeight = document.querySelector("header").offsetHeight;
+    const top = document.getElementById("galeria").getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top - headerHeight, behavior: "instant" });
+}
+
+window.addEventListener("hashchange", () => {
+    renderGallery();
+    scrollToGallery();
 });
+
+renderGallery();
+if (location.hash.startsWith("#album-")) {
+    window.addEventListener("load", scrollToGallery);
+}
+
+// --- LIGHTBOX LOGIC ---
+function openLightbox(index) {
+    currentLightboxIndex = index;
+    modalImg.src = imageUrls[index];
+    lightboxArrows.forEach(arrow => arrow.hidden = imageUrls.length < 2);
+    modal.style.display = "block";
+}
 
 // Change slide function
 function changeLightboxSlide(n) {
-    currentLightboxIndex += n;
-    if (currentLightboxIndex >= imageUrls.length) {
-        currentLightboxIndex = 0;
-    } else if (currentLightboxIndex < 0) {
-        currentLightboxIndex = imageUrls.length - 1;
-    }
+    currentLightboxIndex = (currentLightboxIndex + n + imageUrls.length) % imageUrls.length;
     modalImg.src = imageUrls[currentLightboxIndex];
 }
 

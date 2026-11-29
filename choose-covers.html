@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Wybór okładek albumów</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0 16px 40px; background: #f2f4f7; }
+        .bar { position: sticky; top: 0; background: #f2f4f7; padding: 12px 0; border-bottom: 1px solid #ccc; }
+        button { font: inherit; cursor: pointer; }
+        .save { padding: 10px 20px; background: #f79f52; border: none; font-weight: 700; }
+        h2 { margin: 24px 0 8px; font-size: 1rem; }
+        .photos { display: flex; flex-wrap: wrap; gap: 8px; }
+        .photos button { padding: 0; border: 5px solid transparent; background: none; }
+        .photos button[aria-pressed="true"] { border-color: #f79f52; }
+        .photos img { display: block; width: 140px; height: 180px; object-fit: cover; }
+    </style>
+</head>
+
+<body>
+    <div class="bar">
+        Kliknij zdjęcie, które ma być okładką albumu, potem zapisz plik i podmień nim <b>covers.js</b>.
+        <button type="button" class="save" id="save">Zapisz covers.js</button>
+    </div>
+    <div id="albums"></div>
+
+    <script src="albums.js"></script>
+    <script src="covers.js"></script>
+    <script>
+        const chosen = {};
+        ALBUMS.forEach((album, number) => {
+            chosen[album.id] = album.photos.includes(COVERS[album.id]) ? COVERS[album.id] : album.photos[0];
+
+            const title = document.createElement("h2");
+            title.textContent = `Album ${number + 1} (${album.id}), zdjęć: ${album.photos.length}`;
+            const row = document.createElement("div");
+            row.className = "photos";
+
+            album.photos.forEach(name => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.title = name;
+                button.setAttribute("aria-pressed", name === chosen[album.id]);
+                const img = document.createElement("img");
+                img.src = `images/albums/${album.id}/${name}_thumb.jpg`;
+                img.alt = name;
+                img.loading = "lazy";
+                button.appendChild(img);
+                button.onclick = () => {
+                    chosen[album.id] = name;
+                    row.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === button));
+                };
+                row.appendChild(button);
+            });
+
+            document.getElementById("albums").append(title, row);
+        });
+
+        document.getElementById("save").onclick = () => {
+            const lines = ALBUMS.map(a => `    "${a.id}": "${chosen[a.id]}",`);
+            const text = ["// Cover photo of each album. Pick them visually in choose-covers.html.",
+                "const COVERS = {", ...lines, "};", ""].join("\r\n");
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
+            link.download = "covers.js";
+            link.click();
+            URL.revokeObjectURL(link.href);
+        };
+    </script>
+</body>
+
+</html>
