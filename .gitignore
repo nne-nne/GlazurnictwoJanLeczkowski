@@ -1,0 +1,5 @@
+# Album originals stay on this computer only (optimize_images.ps1 needs them);
+# the site uses just the _thumb and _large versions.
+images/albums/**/*.jpg
+!images/albums/**/*_thumb.jpg
+!images/albums/**/*_large.jpg

@@ -882,3 +882,41 @@ header {
     transform: translate(18px, -18px) rotate(3deg);
     transition-delay: 0.03s;
 }
+
+/* --- BUTTON RESETS --- */
+/* Carousel and lightbox controls are buttons (keyboard accessible); keep them looking like before */
+.prev,
+.next,
+.prev-lightbox,
+.next-lightbox,
+.close {
+    border: none;
+    font-family: inherit;
+    line-height: 1;
+}
+
+.close {
+    background: none;
+    padding: 0;
+}
+
+.prev:focus-visible,
+.next:focus-visible,
+.prev-lightbox:focus-visible,
+.next-lightbox:focus-visible,
+.close:focus-visible,
+.gallery-item:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* --- REDUCED MOTION --- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

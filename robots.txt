@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /choose-covers.html
+
+Sitemap: https://glazurnictwoleczkowski.pl/sitemap.xml
