@@ -59,3 +59,18 @@ Get-ChildItem -Path $albumsDir -Recurse -File -Filter "*.jpg" |
         }
         $image.Dispose()
     }
+
+# Hero carousel photos: a 1920px wide version for desktops and a 960px one for phones.
+Get-ChildItem -Path (Join-Path $PSScriptRoot "images\horizontal") -File -Filter "*.jpg" |
+    Where-Object { $_.Name -match "^horizontal_\d+\.jpg$" } |
+    ForEach-Object {
+        $base = $_.FullName -replace "\.jpg$", ""
+        $image = $null
+        foreach ($width in 1920, 960) {
+            $target = "${base}_${width}.jpg"
+            if (Test-Path -LiteralPath $target) { continue }
+            if (-not $image) { $image = Get-UprightImage $_.FullName }
+            Save-Resized $image ($width / $image.Width) $target
+        }
+        if ($image) { $image.Dispose() }
+    }
